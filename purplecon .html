@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purple Con 2026 - NWU Anime Society</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8A2BE2;
+            --secondary: #4B0082;
+            --accent: #FF6B8B;
+            --light: #F8F0FF;
+            --dark: #1A0033;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23F8F0FF"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23E6D6F5" stroke-width="0.5"/></svg>');
+        }
+        
+        .anime-navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(26, 0, 51, 0.8), rgba(74, 0, 130, 0.8)), 
+                        url('https://images.unsplash.com/photo-1635776062129-d379c49a1fa8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, var(--light));
+        }
+        
+        .anime-title {
+            font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+            font-weight: 900;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #FF6B8B, #8A2BE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card-anime {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.1);
+        }
+        
+        .card-anime:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.2);
+        }
+        
+        .card-header-anime {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 20px;
+            border-bottom: none;
+        }
+        
+        .btn-anime {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-anime:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+            color: white;
+        }
+        
+        .award-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #FF6B8B, #8A2BE2);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.1);
+        }
+        
+        .admin-panel {
+            background: var(--dark);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .activity-timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 30px 0;
+        }
+        
+        .activity-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+        
+        .mascot-char {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--dark), #2D004D);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark anime-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-gamepad me-2"></i>
+                <span class="fw-bold">Purple Con 2026</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="events.html">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="register.html" class="btn btn-outline-light me-2">Register</a>
+                    <a href="admin.html" class="btn btn-anime">Admin</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container position-relative">
+            <div class="award-badge">
+                <i class="fas fa-trophy me-1"></i> Project of the Year 2025
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="mascot-char">
+                        <i class="fas fa-cat"></i>
+                    </div>
+                    <h1 class="display-3 fw-bold anime-title mb-3">PURPLE CON 2026</h1>
+                    <p class="lead mb-4">The Ultimate Anime, Gaming & Pop Culture Experience</p>
+                    <p class="mb-5">Presented by NWU Anime Student Society</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#register" class="btn btn-anime btn-lg">Pre-Register Now</a>
+                        <a href="#highlights" class="btn btn-outline-light btn-lg">2025 Highlights</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Countdown to Purple Con 2026 -->
+        <section class="mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card card-anime">
+                        <div class="card-header card-header-anime text-center">
+                            <h2 class="mb-0"><i class="fas fa-hourglass-half me-2"></i>Countdown to Purple Con 2026</h2>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <div class="row">
+                                <div class="col-6 col-md-3">
+                                    <div class="display-6 fw-bold text-primary" id="days">-</div>
+                                    <div>Days</div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="display-6 fw-bold text-primary" id="hours">-</div>
+                                    <div>Hours</div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="display-6 fw-bold text-primary" id="minutes">-</div>
+                                    <div>Minutes</div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="display-6 fw-bold text-primary" id="seconds">-</div>
+                                    <div>Seconds</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2025 Highlights -->
+        <section id="highlights" class="mb-5">
+            <h2 class="text-center mb-4 anime-title">Purple Con 2025 Highlights</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-anime h-100">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Gaming Tournament">
+                        <div class="card-body">
+                            <h5 class="card-title">Epic Gaming Tournaments</h5>
+                            <p class="card-text">FC25, Street Fighter, and Valorant competitions drew record crowds with intense matches and amazing prizes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-anime h-100">
+                        <img src="https://images.unsplash.com/photo-1547036967-23d11aacaee0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Cosplay Contest">
+                        <div class="card-body">
+                            <h5 class="card-title">Incredible Cosplay Showcase</h5>
+                            <p class="card-text">Amazing craftsmanship and performances from our cosplay community with over 100 participants.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-anime h-100">
+                        <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="VR Experiences">
+                        <div class="card-body">
+                            <h5 class="card-title">Immersive VR Zone</h5>
+                            <p class="card-text">Cutting-edge virtual reality experiences transported attendees to fantastic worlds and adventures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Road to 2026 -->
+        <section class="mb-5">
+            <h2 class="text-center mb-4 anime-title">The Road to Purple Con 2026</h2>
+            <div class="activity-timeline">
+                <div class="timeline-item">
+                    <h4>October 2025 - Concept Art Contest</h4>
+                    <p>Submit your designs for the official Purple Con 2026 mascot and merchandise. Winners receive cash prizes and VIP passes.</p>
+                    <span class="badge bg-primary">Upcoming</span>
+                </div>
+                <div class="timeline-item">
+                    <h4>November 2025 - Community Meet & Greet</h4>
+                    <p>Join us for the first planning committee meeting and share your ideas for next year's event.</p>
+                    <span class="badge bg-primary">Upcoming</span>
+                </div>
+                <div class="timeline-item">
+                    <h4>January 2026 - Cosplay Workshop Series</h4>
+                    <p>Learn prop-making, sewing techniques, and character portrayal from experienced cosplayers.</p>
+                    <span class="badge bg-secondary">Coming Soon</span>
+                </div>
+                <div class="timeline-item">
+                    <h4>March 2026 - Gaming Qualifiers Begin</h4>
+                    <p>Online tournaments for FC26, Street Fighter 6, and Valorant to determine who competes at the main event.</p>
+                    <span class="badge bg-secondary">Coming Soon</span>
+                </div>
+                <div class="timeline-item">
+                    <h4>May 2026 - Artist Alley Applications Open</h4>
+                    <p>Local artists and creators can apply to showcase and sell their work at Purple Con 2026.</p>
+                    <span class="badge bg-secondary">Coming Soon</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register" class="mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card card-anime">
+                        <div class="card-header card-header-anime text-center">
+                            <h3 class="mb-0"><i class="fas fa-ticket-alt me-2"></i>Pre-Register for Purple Con 2026</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="text-center mb-4">Be the first to know when tickets go on sale and get exclusive early bird pricing!</p>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="updates">
+                                            <label class="form-check-label" for="updates">
+                                                Send me updates about Purple Con 2026 events and activities
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 text-center">
+                                        <button type="submit" class="btn btn-anime btn-lg">Pre-Register Now</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Purple Con 2026</h5>
+                    <p>Presented by NWU Anime Student Society in collaboration with the Faculty of Humanities and Sports Department.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-light">About Purple Con</a></li>
+                        <li><a href="events.html" class="text-light">Events & Activities</a></li>
+                        <li><a href="gallery.html" class="text-light">Photo Gallery</a></li>
+                        <li><a href="contact.html" class="text-light">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> North-West University, Vanderbijlpark Campus</li>
+                        <li><i class="fas fa-envelope me-2"></i> animeclub@nwu.ac.za</li>
+                        <li><i class="fas fa-calendar me-2"></i> July 2026 (Date TBA)</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2025 NWU Anime Student Society. Purple Con is a registered student event.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header card-header-anime">
+                    <h5 class="modal-title text-white">Login to Purple Con Portal</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-anime w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-muted">Forgot password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Countdown timer for Purple Con 2026 (setting to July 1, 2026 as placeholder)
+        function updateCountdown() {
+            const targetDate = new Date('July 1, 2026 08:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = targetDate - now;
+            
+            if (timeLeft > 0) {
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Simple form submission handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your submission! This is a demo site.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
